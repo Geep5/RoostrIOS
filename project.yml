@@ -17,7 +17,7 @@ settings:
     DEVELOPMENT_TEAM: 58GKGS43UM
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "116"
+    CURRENT_PROJECT_VERSION: "117"
 targets:
   Roostr:
     type: application
@@ -38,6 +38,8 @@ targets:
         CFBundleDisplayName: Roostr
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Finder's hold-to-talk voice (roostr-core `voice_native.rs`).
+        NSMicrophoneUsageDescription: Roostr listens while you hold the talk button, to send what you say to Finder.
         UILaunchScreen:
           UIColorName: LaunchBackground
         # Roostr runs one window scene with its own delegate classes
@@ -72,6 +74,10 @@ targets:
         OTHER_LDFLAGS:
           - -lroostr_ios
           - -liconv
+          - -framework AudioToolbox
+          - -framework AVFAudio
+          - -framework AVFoundation
+          - -framework CoreAudio
           - -framework CoreFoundation
           - -framework CoreGraphics
           - -framework CoreText
