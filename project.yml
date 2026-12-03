@@ -17,7 +17,7 @@ settings:
     DEVELOPMENT_TEAM: 58GKGS43UM
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "118"
+    CURRENT_PROJECT_VERSION: "119"
 targets:
   Roostr:
     type: application
@@ -38,6 +38,9 @@ targets:
         CFBundleDisplayName: Roostr
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Camera in the "add a file" menu (roostr-ios `picker.rs`); the photo
+        # library picker needs no permission.
+        NSCameraUsageDescription: Roostr uses the camera when you choose Camera to add a photo or video.
         # Finder's hold-to-talk voice (roostr-core `voice_native.rs`).
         NSMicrophoneUsageDescription: Roostr listens while you hold the talk button, to send what you say to Finder.
         UILaunchScreen:
@@ -85,10 +88,12 @@ targets:
           - -framework Foundation
           - -framework Metal
           - -framework Network
+          - -framework PhotosUI
           - -framework QuartzCore
           - -framework SafariServices
           - -framework Security
           - -framework UIKit
+          - -framework UniformTypeIdentifiers
           - -framework UserNotifications
         DEAD_CODE_STRIPPING: YES
 schemes:
