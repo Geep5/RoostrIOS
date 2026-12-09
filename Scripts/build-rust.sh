@@ -26,7 +26,9 @@ else
 fi
 
 # Xcode's environment targets the iOS SDK; build scripts compiled for this Mac
-# (and the Odin engine build) must not inherit it.
+# (and the Odin engine build) must not inherit it. Run from gpui/ so rustup picks its
+# rust-toolchain.toml, as every other gpui build does.
+cd "$gpui"
 env -i \
 	HOME="$HOME" USER="${USER:-}" TMPDIR="${TMPDIR:-/tmp}" \
 	PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
