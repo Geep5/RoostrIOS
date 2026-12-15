@@ -36,6 +36,7 @@ env -i \
 	CARGO_PROFILE_DEV_DEBUG=line-tables-only CARGO_INCREMENTAL=0 \
 	${ODIN:+ODIN="$ODIN"} ${GLON_ODIN_DIR:+GLON_ODIN_DIR="$GLON_ODIN_DIR"} \
 	${CARGO_TARGET_DIR:+CARGO_TARGET_DIR="$CARGO_TARGET_DIR"} \
+	${DEVELOPER_DIR:+DEVELOPER_DIR="$DEVELOPER_DIR"} \
 	cargo build --manifest-path "$gpui/Cargo.toml" -p roostr-ios --lib --target "$target" ${flags[@]+"${flags[@]}"}
 
 out="${DERIVED_FILE_DIR:?}/rust"
